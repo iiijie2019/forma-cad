@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "registry": "https://esm.sh",
+  "deps_digest": "0148142e973404bf1d01b47e06000f6b653d9b38ba5791102ec492323272eb6a",
+  "imports": {
+    "three": "/__pkg__/44038a06a7-three_0.172.0.mjs",
+    "three/addons/controls/OrbitControls.js": "/__pkg__/4028ab73d7-OrbitControls.js",
+    "three/addons/controls/TransformControls.js": "/__pkg__/d660ef4fb1-TransformControls.js"
+  },
+  "files": {
+    "1419b1fa42-three.core.mjs": {
+      "url": "https://esm.sh/three@0.172.0/es2022/build/three.core.mjs",
+      "sha256": "66eae7553e39a1ac62359f10bc708469641e411488d2cd2d12f7dfeaae183917",
+      "bytes": 363795
+    },
+    "3ce9d96fa1-OrbitControls.mjs": {
+      "url": "https://esm.sh/three@0.172.0/es2022/addons/controls/OrbitControls.mjs",
+      "sha256": "f5c3a7a6586b2113885eb040895c160403ccfc14f3b1742e3c7f9d5bfca91ddb",
+      "bytes": 19214
+    },
+    "4028ab73d7-OrbitControls.js": {
+      "url": "https://esm.sh/three@0.172.0/addons/controls/OrbitControls.js?target=es2022",
+      "sha256": "6103243c61ace8185c3a8d772f655b3f8cca8478b956003bbfcd3591a656144c",
+      "bytes": 157
+    },
+    "44038a06a7-three_0.172.0.mjs": {
+      "url": "https://esm.sh/three@0.172.0?target=es2022",
+      "sha256": "00ac9222ee56eb3d618c52d928665f3b37ba15bf674b41204e340d3439b1714e",
+      "bytes": 121
+    },
+    "7565a98103-TransformControls.mjs": {
+      "url": "https://esm.sh/three@0.172.0/es2022/addons/controls/TransformControls.mjs",
+      "sha256": "405aea14fd777aabb0f99b0e4a364eba26100db15504d38c85d780d86069ff68",
+      "bytes": 21474
+    },
+    "d660ef4fb1-TransformControls.js": {
+      "url": "https://esm.sh/three@0.172.0/addons/controls/TransformControls.js?target=es2022",
+      "sha256": "8fe93d10acda8357148b9aee25e0ae49f3c619dc7a5716f78498f14abffdefba",
+      "bytes": 165
+    },
+    "da611d7f28-three.mjs": {
+      "url": "https://esm.sh/three@0.172.0/es2022/three.mjs",
+      "sha256": "79899904f23ad9eef9dff4f859efd96ff19c47ff3118c9ad254f0cc04e5e86e3",
+      "bytes": 340384
+    }
+  }
+}

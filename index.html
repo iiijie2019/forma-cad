@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <title>Forma Studio — CAD & Santa Ski</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="global-nav">
+      <div class="studio-brand" data-potto-drag-region>
+        <span class="studio-mark" aria-hidden="true">◇</span>
+        <span class="studio-brand-copy">
+          <strong>FORMA</strong>
+          <small>3D PLAYGROUND</small>
+        </span>
+      </div>
+      <nav class="main-nav" aria-label="主导航">
+        <button id="nav-cad" class="main-nav-btn active" type="button" data-page="cad" aria-current="page">
+          <span class="nav-number">01</span>
+          <span class="nav-label">CAD 工作台</span>
+        </button>
+        <button id="nav-ski" class="main-nav-btn" type="button" data-page="ski" aria-current="false">
+          <span class="nav-number">02</span>
+          <span class="nav-label">Santa Ski</span>
+        </button>
+      </nav>
+      <div class="global-meta">
+        <span class="env-badge" id="env-badge">desktop</span>
+      </div>
+    </header>
+
+    <div class="pages">
+      <section class="page page-cad" data-page-panel="cad">
+        <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-context">
+        <span class="topbar-indicator" aria-hidden="true"></span>
+        <span>Forma CAD</span>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="主工具栏">
+        <div class="tool-group">
+          <button id="btn-new" class="tool-btn" type="button" title="新建场景">新建</button>
+          <button id="btn-open" class="tool-btn" type="button" title="打开项目 JSON">打开</button>
+          <button id="btn-save" class="tool-btn" type="button" title="保存项目 JSON">保存</button>
+        </div>
+        <div class="tool-group">
+          <button id="btn-undo" class="tool-btn" type="button" title="撤销 (Ctrl+Z)">撤销</button>
+          <button id="btn-redo" class="tool-btn" type="button" title="重做 (Ctrl+Shift+Z)">重做</button>
+          <button id="btn-duplicate" class="tool-btn" type="button" title="复制选中 (Ctrl+D)">复制</button>
+          <button id="btn-delete" class="tool-btn danger" type="button" title="删除选中 (Delete)">删除</button>
+        </div>
+        <div class="tool-group">
+          <button id="btn-export-obj" class="tool-btn" type="button" title="导出 OBJ 网格">OBJ</button>
+          <button id="btn-export-stl" class="tool-btn" type="button" title="导出 STL 网格">STL</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel panel-left" aria-label="建模工具">
+        <section class="panel-section">
+          <h2 class="section-title">添加几何体</h2>
+          <div class="primitive-grid">
+            <button id="add-box" class="primitive-btn" type="button" data-kind="box"><span class="glyph">▣</span>立方体</button>
+            <button id="add-sphere" class="primitive-btn" type="button" data-kind="sphere"><span class="glyph">●</span>球体</button>
+            <button id="add-cylinder" class="primitive-btn" type="button" data-kind="cylinder"><span class="glyph">▮</span>圆柱</button>
+            <button id="add-cone" class="primitive-btn" type="button" data-kind="cone"><span class="glyph">▲</span>圆锥</button>
+            <button id="add-torus" class="primitive-btn" type="button" data-kind="torus"><span class="glyph">◎</span>圆环</button>
+            <button id="add-plane" class="primitive-btn" type="button" data-kind="plane"><span class="glyph">▤</span>平面</button>
+            <button id="add-icosahedron" class="primitive-btn" type="button" data-kind="icosahedron"><span class="glyph">⬡</span>多面体</button>
+            <button id="add-torusknot" class="primitive-btn" type="button" data-kind="torusKnot"><span class="glyph">❖</span>环面结</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="section-title">变换工具</h2>
+          <div class="segmented">
+            <button id="tool-translate" class="seg-btn active" type="button" data-tool="translate">移动 <kbd>W</kbd></button>
+            <button id="tool-rotate" class="seg-btn" type="button" data-tool="rotate">旋转 <kbd>E</kbd></button>
+            <button id="tool-scale" class="seg-btn" type="button" data-tool="scale">缩放 <kbd>R</kbd></button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="section-title">视图</h2>
+          <div class="view-grid">
+            <button id="view-iso" class="view-btn" type="button" data-view="iso">等轴</button>
+            <button id="view-front" class="view-btn" type="button" data-view="front">前视</button>
+            <button id="view-top" class="view-btn" type="button" data-view="top">顶视</button>
+            <button id="view-right" class="view-btn" type="button" data-view="right">右视</button>
+          </div>
+          <div class="toggle-list">
+            <button id="btn-projection" class="toggle-btn" type="button" aria-pressed="false">透视投影</button>
+            <button id="btn-grid" class="toggle-btn active" type="button" aria-pressed="true">参考网格</button>
+            <button id="btn-wireframe" class="toggle-btn" type="button" aria-pressed="false">全局线框</button>
+            <button id="btn-focus" class="toggle-btn" type="button">聚焦选中 <kbd>F</kbd></button>
+          </div>
+        </section>
+
+        <section class="panel-section hints">
+          <h2 class="section-title">操作提示</h2>
+          <p>左键旋转视角 · 右键平移 · 滚轮缩放<br/>点击物体选中 · 拖拽轴向手柄编辑</p>
+        </section>
+      </aside>
+
+      <main class="viewport-wrap" id="viewport-wrap">
+        <canvas id="viewport" aria-label="3D 建模视口"></canvas>
+        <div class="viewport-hud" aria-hidden="true">
+          <div class="hud-chip" id="hud-mode">透视 · 移动</div>
+          <div class="hud-chip" id="hud-axes">X 红 · Y 绿 · Z 蓝</div>
+        </div>
+      </main>
+
+      <aside class="panel panel-right" aria-label="场景与属性">
+        <section class="panel-section scene-section">
+          <div class="section-head">
+            <h2 class="section-title">场景层级</h2>
+            <span class="section-meta" id="scene-count">0</span>
+          </div>
+          <div class="scene-list" id="scene-list" role="listbox" aria-label="场景对象"></div>
+        </section>
+
+        <section class="panel-section inspector-section">
+          <h2 class="section-title">属性检查器</h2>
+          <div id="inspector-empty" class="inspector-empty">未选中对象，点击视口或场景列表中的物体</div>
+          <div id="inspector" class="inspector" hidden>
+            <div class="field-row">
+              <label for="prop-name">名称</label>
+              <input id="prop-name" class="text-input" type="text" />
+            </div>
+            <div class="field-block">
+              <div class="field-label">位置</div>
+              <div class="vec3">
+                <label class="axis-x"><span>X</span><input id="prop-pos-x" type="number" step="0.1" /></label>
+                <label class="axis-y"><span>Y</span><input id="prop-pos-y" type="number" step="0.1" /></label>
+                <label class="axis-z"><span>Z</span><input id="prop-pos-z" type="number" step="0.1" /></label>
+              </div>
+            </div>
+            <div class="field-block">
+              <div class="field-label">旋转 (°)</div>
+              <div class="vec3">
+                <label class="axis-x"><span>X</span><input id="prop-rot-x" type="number" step="5" /></label>
+                <label class="axis-y"><span>Y</span><input id="prop-rot-y" type="number" step="5" /></label>
+                <label class="axis-z"><span>Z</span><input id="prop-rot-z" type="number" step="5" /></label>
+              </div>
+            </div>
+            <div class="field-block">
+              <div class="field-label">缩放</div>
+              <div class="vec3">
+                <label class="axis-x"><span>X</span><input id="prop-scale-x" type="number" step="0.1" min="0.05" /></label>
+                <label class="axis-y"><span>Y</span><input id="prop-scale-y" type="number" step="0.1" min="0.05" /></label>
+                <label class="axis-z"><span>Z</span><input id="prop-scale-z" type="number" step="0.1" min="0.05" /></label>
+              </div>
+            </div>
+            <div class="field-block">
+              <div class="field-label">材质</div>
+              <div class="field-row">
+                <label for="prop-color">颜色</label>
+                <input id="prop-color" class="color-input" type="color" value="#7c9cf8" />
+              </div>
+              <label class="slider-row" for="prop-metalness"><span>金属度</span><input id="prop-metalness" type="range" min="0" max="1" step="0.01" /><output id="val-metalness">0.15</output></label>
+              <label class="slider-row" for="prop-roughness"><span>粗糙度</span><input id="prop-roughness" type="range" min="0" max="1" step="0.01" /><output id="val-roughness">0.45</output></label>
+              <label class="slider-row" for="prop-opacity"><span>不透明度</span><input id="prop-opacity" type="range" min="0.1" max="1" step="0.01" /><output id="val-opacity">1.00</output></label>
+              <label class="check-row" for="prop-wireframe"><input id="prop-wireframe" type="checkbox" /><span>仅此对象线框</span></label>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="statusbar">
+      <span id="status-text">就绪 · 点击左侧按钮添加几何体</span>
+      <span class="status-metrics">
+        <span id="hud-objects">0 对象</span>
+        <span id="hud-tris">0 面</span>
+        <span id="hud-fps">60 FPS</span>
+      </span>
+    </footer>
+          <input id="file-input" type="file" accept=".json,application/json" hidden />
+        </div>
+      </section>
+
+      <section class="page page-ski" data-page-panel="ski" hidden>
+        <div class="ski-game" id="ski-game" data-mode="ready">
+          <canvas id="ski-canvas" aria-label="圣诞老人雪山滑雪 3D 游戏"></canvas>
+
+          <div class="ski-hud" aria-label="游戏状态">
+            <div class="ski-location">
+              <div class="ski-location-row">
+                <span class="ski-kicker">ENDLESS RIDGE · ∞</span>
+                <span class="ski-state-chip" id="ski-state-chip">等待出发</span>
+              </div>
+            </div>
+
+            <div class="ski-stats">
+              <div class="ski-stat">
+                <span>得分</span>
+                <strong id="ski-score">0000</strong>
+              </div>
+              <div class="ski-stat">
+                <span>用时</span>
+                <strong id="ski-time">00:00.0</strong>
+              </div>
+              <div class="ski-stat ski-stat-wide">
+                <span>距离</span>
+                <strong id="ski-distance">0 M</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ski-speed-cluster" aria-label="速度">
+            <span class="ski-speed-label">SPEED</span>
+            <div class="ski-speed-row">
+              <strong id="ski-speed-text">0</strong>
+              <span>KM/H</span>
+            </div>
+            <div class="ski-speed-track" aria-hidden="true">
+              <span id="ski-speed-bar"></span>
+            </div>
+          </div>
+
+          <div class="ski-controls-bar" aria-label="操作按键">
+            <div class="ski-key-group">
+              <kbd>W</kbd>
+              <span>前进</span>
+            </div>
+            <div class="ski-key-group">
+              <span class="ski-key-pair"><kbd>A</kbd><kbd>D</kbd></span>
+              <span>转向</span>
+            </div>
+            <div class="ski-key-group">
+              <kbd>S</kbd>
+              <span>刹车</span>
+            </div>
+            <div class="ski-key-group ski-key-group-jump">
+              <kbd>SPACE</kbd>
+              <span>腾空</span>
+            </div>
+          </div>
+
+          <div class="ski-touch-controls" id="ski-touch-controls" aria-label="手机触控操作">
+            <div
+              id="ski-touch-steer"
+              class="ski-touch-joystick"
+              data-touch-action="steer"
+              role="slider"
+              aria-label="方向转盘"
+              aria-valuemin="-1"
+              aria-valuemax="1"
+              aria-valuenow="0"
+            >
+              <span class="ski-joystick-mark ski-joystick-mark-up" aria-hidden="true"></span>
+              <span class="ski-joystick-mark ski-joystick-mark-down" aria-hidden="true"></span>
+              <span class="ski-joystick-mark ski-joystick-mark-left" aria-hidden="true"></span>
+              <span class="ski-joystick-mark ski-joystick-mark-right" aria-hidden="true"></span>
+              <div class="ski-joystick-knob" id="ski-joystick-knob"></div>
+            </div>
+            <button
+              id="ski-touch-jump"
+              class="ski-touch-btn ski-touch-btn-jump"
+              type="button"
+              data-touch-action="jump"
+              aria-label="跳跃"
+            >
+              <span class="ski-touch-symbol" aria-hidden="true">↑</span>
+              <span>跳跃</span>
+            </button>
+
+            <div class="ski-mobile-tools">
+              <button id="ski-back-cad" type="button">返回</button>
+              <button id="ski-layout-toggle" type="button" aria-pressed="false">布局</button>
+            </div>
+
+            <div class="ski-layout-panel" id="ski-layout-panel" hidden>
+              <label for="ski-control-size">按键大小</label>
+              <input id="ski-control-size" type="range" min="96" max="168" step="1" value="132" />
+              <output id="ski-control-size-value">132</output>
+              <button id="ski-layout-reset" type="button">恢复默认</button>
+            </div>
+          </div>
+
+          <div class="ski-toast" id="ski-toast" aria-live="polite"></div>
+
+          <div class="ski-overlay" id="ski-overlay">
+            <div class="ski-overlay-panel">
+              <span class="ski-overlay-kicker" id="ski-overlay-kicker">ENDLESS POLAR RUN</span>
+              <h1 id="ski-overlay-title">Santa Ski</h1>
+              <p id="ski-overlay-copy">无尽雪道没有终点。保持节奏，越过障碍，刷新最远距离。</p>
+
+              <div class="ski-control-grid" aria-label="游戏操作">
+                <div class="ski-control-item ski-control-item-wide">
+                  <kbd>W</kbd>
+                  <span>前进加速</span>
+                </div>
+                <div class="ski-control-item">
+                  <span class="ski-key-pair"><kbd>A</kbd><kbd>D</kbd></span>
+                  <span>左右转向</span>
+                </div>
+                <div class="ski-control-item">
+                  <kbd>S</kbd>
+                  <span>压板刹车</span>
+                </div>
+                <div class="ski-control-item ski-control-item-wide">
+                  <kbd>SPACE</kbd>
+                  <span>跳跃越过障碍</span>
+                </div>
+              </div>
+
+              <div class="ski-mobile-control-grid" aria-label="手机操作">
+                <div class="ski-mobile-control-item">
+                  <span>01</span>
+                  <strong>左侧转盘</strong>
+                  <small>左右转向 · 上下前进后退</small>
+                </div>
+                <div class="ski-mobile-control-item">
+                  <span>02</span>
+                  <strong>右侧按键</strong>
+                  <small>跳跃越过障碍</small>
+                </div>
+              </div>
+
+              <button id="ski-start" class="ski-start-btn" type="button">
+                <span id="ski-start-label">开始滑行</span>
+                <kbd>ENTER</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="./src/navigation.ts"></script>
+  <script type="module" src="./src/game.ts"></script>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

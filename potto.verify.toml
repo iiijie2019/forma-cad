@@ -1,0 +1,248 @@
+[verify]
+profile = "standard"
+viewports = ["1440x860"]
+
+[[contract]]
+name = "add_primitive"
+requires = ["clickable('#add-box')", "number('#scene-count') == 3"]
+actions = [
+  { op = "click", target = "#add-box" },
+  { op = "wait_ms", ms = 60 },
+]
+ensures = [
+  "number('#scene-count') == 4",
+  "visible('#inspector')",
+  "canvas_non_blank('#viewport')",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "duplicate_and_delete"
+requires = ["number('#scene-count') == 4"]
+actions = [
+  { op = "click", target = "#btn-duplicate" },
+  { op = "assert", predicate = "number('#scene-count') == 5" },
+  { op = "click", target = "#btn-delete" },
+]
+ensures = [
+  "number('#scene-count') == 4",
+  "runtime_errors == 0",
+]
+
+[[contract]]
+name = "undo_and_redo"
+requires = ["number('#scene-count') == 4", "clickable('#btn-undo')"]
+actions = [
+  { op = "click", target = "#btn-undo" },
+  { op = "assert", predicate = "number('#scene-count') == 5" },
+  { op = "click", target = "#btn-redo" },
+]
+ensures = [
+  "number('#scene-count') == 4",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "tool_modes_and_wireframe"
+requires = ["clickable('#tool-rotate')", "clickable('#btn-wireframe')"]
+actions = [
+  { op = "click", target = "#tool-rotate" },
+  { op = "click", target = "#btn-wireframe" },
+]
+ensures = [
+  "has_class('#tool-rotate', 'active')",
+  "has_class('#btn-wireframe', 'active')",
+  "text('#hud-mode') contains '旋转'",
+  "canvas_non_blank('#viewport')",
+]
+
+[[contract]]
+name = "grid_and_view"
+requires = ["clickable('#btn-grid')", "clickable('#view-top')"]
+actions = [
+  { op = "click", target = "#btn-grid" },
+  { op = "click", target = "#view-top" },
+]
+ensures = [
+  "!has_class('#btn-grid', 'active')",
+  "has_class('#view-top', 'active')",
+  "runtime_errors == 0",
+]
+
+[[contract]]
+name = "navigate_to_santa_ski"
+screenshot = "screenshots/santa-ski-start.png"
+requires = ["clickable('#nav-ski')"]
+actions = [
+  { op = "eval_js", code = "document.documentElement.dataset.forceTouchUi = '1'; window.dispatchEvent(new Event('resize'));" },
+  { op = "wait_ms", ms = 100 },
+  { op = "click", target = "#nav-ski" },
+  { op = "wait_ms", ms = 520 },
+]
+ensures = [
+  "has_class('#nav-ski', 'active')",
+  "visible('#ski-game')",
+  "text('#ski-overlay-title') == 'Santa Ski'",
+  "text('#ski-overlay-copy') contains '无尽'",
+  "!exists('#ski-progress-fill')",
+  "attr('#ski-game', 'data-fullscreen') == 'true'",
+  "!exists('#ski-fullscreen-toggle')",
+  "!exists('#ski-start-fullscreen')",
+  "canvas_non_blank('#ski-canvas')",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "start_santa_ski"
+requires = [
+  "attr('#ski-game', 'data-mode') == 'ready'",
+  "clickable('#ski-start')",
+]
+actions = [
+  { op = "click", target = "#ski-start" },
+  { op = "wait_ms", ms = 220 },
+]
+ensures = [
+  "attr('#ski-game', 'data-mode') == 'playing'",
+  "!visible('#ski-overlay')",
+  "canvas_non_blank('#ski-canvas')",
+  "runtime_errors == 0",
+]
+
+[[contract]]
+name = "ski_w_rhythm_animation"
+screenshot = "screenshots/santa-ski-cadence.png"
+requires = ["attr('#ski-game', 'data-mode') == 'playing'"]
+actions = [
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyR' }));" },
+  { op = "wait_ms", ms = 120 },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW' }));" },
+  { op = "wait_ms", ms = 1050 },
+]
+ensures = [
+  "js(Number(document.querySelector('#ski-game').dataset.skiPower) > 0.6)",
+  "js(Number(document.querySelector('#ski-game').dataset.cadence) > 4)",
+  "attr('#ski-game', 'data-mode') == 'playing'",
+  "canvas_non_blank('#ski-canvas')",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "ski_jump_control"
+screenshot = "screenshots/santa-ski-play.png"
+requires = ["attr('#ski-game', 'data-mode') == 'playing'"]
+actions = [
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW' }));" },
+  { op = "key", key = "Space" },
+  { op = "wait_ms", ms = 180 },
+]
+ensures = [
+  "attr('#ski-game', 'data-mode') == 'playing'",
+  "attr('#ski-game', 'data-jumps') == '1'",
+  "canvas_non_blank('#ski-canvas')",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "ski_move_turn_and_brake"
+screenshot = "screenshots/santa-ski-run.png"
+requires = ["attr('#ski-game', 'data-mode') == 'playing'"]
+actions = [
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyR' }));" },
+  { op = "wait_ms", ms = 120 },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW' }));" },
+  { op = "wait_ms", ms = 1100 },
+  { op = "assert", predicate = "js(Number(document.querySelector('#ski-game').dataset.cadence) > 3)" },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW' }));" },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA' }));" },
+  { op = "wait_ms", ms = 350 },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyA' }));" },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyD' }));" },
+  { op = "wait_ms", ms = 650 },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyD' }));" },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyS' }));" },
+  { op = "wait_ms", ms = 800 },
+  { op = "eval_js", code = "window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyS' }));" },
+  { op = "wait_ms", ms = 220 },
+]
+ensures = [
+  "js(Number(document.querySelector('#ski-game').dataset.distance) >= 5)",
+  "js(Number(document.querySelector('#ski-game').dataset.yaw) < -0.05)",
+  "js(Number(document.querySelector('#ski-game').dataset.speed) < 2)",
+  "attr('#ski-game', 'data-mode') == 'playing'",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "ski_touch_controls"
+requires = ["attr('#ski-game', 'data-mode') == 'playing'"]
+actions = [
+  { op = "eval_js", code = "document.documentElement.dataset.forceTouchUi = '1'; window.dispatchEvent(new Event('resize'));" },
+  { op = "wait_ms", ms = 120 },
+  { op = "eval_js", code = "(() => { const j = document.querySelector('#ski-touch-steer'); const r = j.getBoundingClientRect(); j.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 41, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); j.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 41, clientX: r.left + r.width * 0.78, clientY: r.top + r.height * 0.2 })); })()" },
+  { op = "wait_ms", ms = 70 },
+  { op = "assert", predicate = "attr('#ski-game', 'data-touch-forward') == 'true'" },
+  { op = "assert", predicate = "js(Math.abs(Number(document.querySelector('#ski-game').dataset.joystickSteer)) > 0.2)" },
+  { op = "wait_ms", ms = 280 },
+  { op = "eval_js", code = "document.querySelector('#ski-touch-jump').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 42 }));" },
+  { op = "wait_ms", ms = 90 },
+  { op = "eval_js", code = "document.querySelector('#ski-touch-jump').dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 42 }));" },
+  { op = "eval_js", code = "(() => { const j = document.querySelector('#ski-touch-steer'); const r = j.getBoundingClientRect(); j.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 41, clientX: r.left + r.width / 2, clientY: r.top + r.height * 0.9 })); })()" },
+  { op = "wait_ms", ms = 1100 },
+  { op = "assert", predicate = "attr('#ski-game', 'data-touch-backward') == 'true'" },
+  { op = "eval_js", code = "document.querySelector('#ski-touch-steer').dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 41 }));" },
+  { op = "wait_ms", ms = 140 },
+]
+ensures = [
+  "visible('#ski-touch-steer')",
+  "visible('#ski-touch-jump')",
+  "!exists('#ski-touch-forward')",
+  "!exists('#ski-touch-backward')",
+  "!visible('.ski-controls-bar')",
+  "attr('#ski-game', 'data-jumps') == '1'",
+  "attr('#ski-game', 'data-reverse') == 'true'",
+  "js(Number(document.querySelector('#ski-game').dataset.speed) < -0.5)",
+  "canvas_non_blank('#ski-canvas')",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "ski_touch_layout_editor"
+screenshot = "screenshots/santa-ski-mobile-layout.png"
+requires = [
+  "attr('#ski-game', 'data-mode') == 'playing'",
+  "clickable('#ski-layout-toggle')",
+]
+actions = [
+  { op = "click", target = "#ski-layout-toggle" },
+  { op = "wait_ms", ms = 140 },
+  { op = "eval_js", code = "(() => { const input = document.querySelector('#ski-control-size'); input.value = '156'; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); })()" },
+  { op = "wait_ms", ms = 80 },
+  { op = "eval_js", code = "(() => { const j = document.querySelector('#ski-touch-steer'); const r = j.getBoundingClientRect(); j.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 77, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); j.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 77, clientX: 460, clientY: 420 })); j.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 77, clientX: 460, clientY: 420 })); })()" },
+  { op = "wait_ms", ms = 120 },
+]
+ensures = [
+  "has_class('#ski-game', 'layout-editing')",
+  "visible('#ski-layout-panel')",
+  "!visible('#ski-overlay')",
+  "js(document.querySelector('#ski-touch-steer').style.width == '156px')",
+  "js(parseFloat(document.querySelector('#ski-touch-steer').style.left) > 20)",
+  "js(JSON.parse(localStorage.getItem('forma:santa-ski:touch-layout:v2')).steer.size == 156)",
+  "canvas_non_blank('#ski-canvas')",
+  "no_console_errors",
+]
+
+[[contract]]
+name = "return_to_cad"
+requires = ["clickable('#ski-back-cad')"]
+actions = [
+  { op = "click", target = "#ski-back-cad" },
+  { op = "wait_ms", ms = 520 },
+]
+ensures = [
+  "has_class('#nav-cad', 'active')",
+  "attr('#ski-game', 'data-fullscreen') == 'false'",
+  "visible('#viewport')",
+  "canvas_non_blank('#viewport')",
+  "runtime_errors == 0",
+]

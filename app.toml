@@ -1,0 +1,27 @@
+entry = "index.html"
+id = "dev.potto.forma-cad"
+name = "Forma Studio"
+schema = 1
+version = "0.4.2"
+
+[deps]
+three = "0.172.0"
+
+[permissions]
+app_data = true
+clipboard = "none"
+db = false
+events = true
+exec = []
+fs_read = ["$DATA", "$DIALOG", "$DROPPED"]
+fs_write = ["$DATA", "$DIALOG"]
+net = []
+
+[window]
+background = "#0b0e14"
+height = 860
+min_height = 560
+min_width = 1000
+resizable = true
+titlebar = "overlay"
+width = 1440
